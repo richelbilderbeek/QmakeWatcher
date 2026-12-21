@@ -48,21 +48,18 @@ void ribi::QtQmakeWatcherMainDialog::OnQmake()
     f << s << '\n';
   }
   //Execute commands
+  if (std::system("cp Makefile oldmake") != 0)
   {
-    const bool has_error = std::system("cp Makefile oldmake");
-    assert(!has_error);
-    if (has_error) throw std::runtime_error("'cp Makefile oldmake' failed");
+    ui->edit_diff->setPlainText("Error: 'cp Makefile oldmake' failed");
+    return;
   }
+  if (std::system("qmake tmp.pro") != 0)
   {
-    const bool has_error = std::system("qmake tmp.pro");
-    assert(!has_error);
-    if (has_error) throw std::runtime_error("'qmake tmp.pro' failed");
+    ui->edit_diff->setPlainText("Error: 'qmake tmp.pro' failed");
+    return;
   }
-  bool has_diff = true;
-  {
-    const bool has_error = std::system("diff Makefile oldmake > tmp.txt");
-    if (has_error) has_diff = false;
-  }
+  //diff returns a non-zero value if the files differ
+  const bool has_diff = std::system("diff Makefile oldmake > tmp.txt") != 0;
   //Display Makefile
   {
     ui->edit_makefile->clear();

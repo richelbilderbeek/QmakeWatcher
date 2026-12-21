@@ -5,12 +5,8 @@
 int ribi::QmakeWatcherMenuDialog::ExecuteSpecific(const std::vector<std::string>& argv) noexcept
 {
   const int argc = static_cast<int>(argv.size());
-  if (argc == 1)
-  {
-    std::cout << GetHelp() << '\n';
-    return 0;
-  }
-  return 0;
+  std::cout << GetHelp() << '\n';
+  return argc == 1 ? 0 : 1;
 }
 
 ribi::About ribi::QmakeWatcherMenuDialog::GetAbout() const noexcept
